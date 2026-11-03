@@ -35,6 +35,15 @@ class Gallery extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        static::saving(function (Gallery $gallery) {
+            if (empty($gallery->thumbnail_path) && !empty($gallery->image_path)) {
+                $gallery->thumbnail_path = $gallery->image_path;
+            }
+        });
+    }
+
     /**
      * Get the category that this gallery belongs to.
      *
