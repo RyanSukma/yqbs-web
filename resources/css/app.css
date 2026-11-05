@@ -1,91 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap');
+
 @import 'tailwindcss';
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap');
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
 /* ============================================
    Design Tokens — Yanbu'ul Quran 1 Pati
-   Primary: Hijau Pondok #22452B
-   Secondary: Emas Islami #D4A843
+   Primary  : Hijau Pondok  #22452B
+   Accent   : Emas Islami   #D4A843
+   Neutral  : Slate
    ============================================ */
 
 @theme {
     /* Fonts */
-    --font-sans: 'Inter', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
-        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-heading: 'Poppins', 'Inter', ui-sans-serif, system-ui, sans-serif;
-    --font-arabic: 'Amiri', 'Noto Naskh Arabic', serif;
+    --font-sans:    'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-heading: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-arabic:  'Amiri', 'Noto Naskh Arabic', serif;
 
     /* Primary — Hijau Pondok */
-    --color-primary-50: #EEF5F0;
-    --color-primary-100: #D5E8DA;
-    --color-primary-200: #A8D1B2;
-    --color-primary-300: #7AB98A;
-    --color-primary-400: #4D9F63;
-    --color-primary-500: #2D7A42;
-    --color-primary-600: #22452B;
-    --color-primary-700: #1C3823;
-    --color-primary-800: #162B1B;
-    --color-primary-900: #0F1E13;
-    --color-primary-950: #08110a;
+    --color-primary-50:  #F0F9F4;
+    --color-primary-100: #DBF0E3;
+    --color-primary-200: #B8E1C8;
+    --color-primary-300: #8ACBA4;
+    --color-primary-400: #5AAF7D;
+    --color-primary-500: #3A8F5E;
+    --color-primary-600: #2D7047;
+    --color-primary-700: #22452B;
+    --color-primary-800: #1C3823;
+    --color-primary-900: #162E1C;
+    --color-primary-950: #0D1A11;
 
     /* Secondary — Emas Islami */
-    --color-secondary-50: #FDF6E3;
-    --color-secondary-100: #F9EBC4;
-    --color-secondary-200: #F0D58A;
-    --color-secondary-300: #E5BF55;
+    --color-secondary-50:  #FDF9ED;
+    --color-secondary-100: #F9F0D3;
+    --color-secondary-200: #F3E0A7;
+    --color-secondary-300: #E9CC70;
     --color-secondary-400: #D4A843;
-    --color-secondary-500: #B8922E;
-    --color-secondary-600: #8C6F22;
-    --color-secondary-700: #604D18;
-    --color-secondary-800: #3D310F;
-    --color-secondary-900: #1F1908;
+    --color-secondary-500: #C89635;
+    --color-secondary-600: #B07D2B;
+    --color-secondary-700: #8E6026;
+    --color-secondary-800: #774E25;
+    --color-secondary-900: #654122;
 }
 
 /* ============================================
-   Base Styles
+   Base
    ============================================ */
 
 html {
     scroll-behavior: smooth;
 }
 
-/* Arabic text helper */
-.text-arabic {
-    font-family: var(--font-arabic);
-    direction: rtl;
+body {
+    background-color: #FFFFFF;
+    color: #1E293B;
 }
 
-/* Prose/Rich text content styling */
+/* Arabic text helper */
+.font-arabic {
+    font-family: var(--font-arabic);
+}
+
+/* ============================================
+   Decorative blob shapes (reusable via utility)
+   ============================================ */
+
+.blob {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+}
+
+/* ============================================
+   Card glass / floating style
+   ============================================ */
+
+.card-float {
+    background: #FFFFFF;
+    border-radius: 1.25rem;
+    box-shadow:
+        0 0 0 1px rgba(0,0,0,0.04),
+        0 4px 6px -1px rgba(0,0,0,0.06),
+        0 10px 30px -5px rgba(34,69,43,0.08);
+}
+
+/* ============================================
+   Prose / rich text
+   ============================================ */
+
 .prose-content h2 {
     @apply text-2xl font-bold text-primary-700 mt-8 mb-4 font-heading;
 }
-
 .prose-content h3 {
     @apply text-xl font-semibold text-primary-600 mt-6 mb-3 font-heading;
 }
-
 .prose-content p {
-    @apply text-gray-600 leading-relaxed mb-4;
+    @apply text-slate-600 leading-relaxed mb-4;
 }
-
 .prose-content ul {
-    @apply list-disc list-inside mb-4 text-gray-600;
+    @apply list-disc list-inside mb-4 text-slate-600;
 }
-
 .prose-content ol {
-    @apply list-decimal list-inside mb-4 text-gray-600;
+    @apply list-decimal list-inside mb-4 text-slate-600;
 }
-
 .prose-content img {
-    @apply rounded-lg my-4 max-w-full;
+    @apply rounded-2xl my-4 max-w-full;
 }
-
 .prose-content a {
     @apply text-primary-600 hover:text-primary-700 underline;
 }
-
 .prose-content blockquote {
-    @apply border-l-4 border-primary-300 pl-4 italic text-gray-500 my-4;
+    @apply border-l-4 border-primary-300 pl-4 italic text-slate-500 my-4;
 }

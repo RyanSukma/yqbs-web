@@ -1,55 +1,50 @@
-@props([
-    'post',
-])
+@props(['post'])
 
-<article {{ $attributes->merge(['class' => 'group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-gray-100 hover:border-primary-200 transition-all duration-300 flex flex-col']) }}>
-    <!-- Thumbnail Image -->
-    <div class="relative aspect-video w-full overflow-hidden bg-primary-100">
+<article {{ $attributes->merge(['class' => 'group bg-white rounded-xl border border-stone-200/90 overflow-hidden hover:border-primary-700/60 transition-colors shadow-sm flex flex-col']) }}>
+    {{-- Thumbnail --}}
+    <div class="relative aspect-video overflow-hidden bg-stone-100">
         @if($post->thumbnail_path)
-            <img src="{{ Str::startsWith($post->thumbnail_path, 'http') ? $post->thumbnail_path : asset('storage/' . $post->thumbnail_path) }}" 
-                 alt="{{ $post->title }}" 
+            <img src="{{ Str::startsWith($post->thumbnail_path, 'http') ? $post->thumbnail_path : asset('storage/' . $post->thumbnail_path) }}"
+                 alt="{{ $post->title }}"
                  loading="lazy"
-                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                 class="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300">
         @else
-            <!-- Elegant Fallback Graphic -->
-            <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-primary-800 to-primary-950 text-white p-6 text-center">
-                <svg class="w-10 h-10 text-secondary-400 mb-2 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg>
-                <span class="font-arabic text-sm text-secondary-300 opacity-90">يَنْبُوعُ الْقُرْآن</span>
+            <div class="w-full h-full flex flex-col items-center justify-center bg-primary-900">
+                <svg class="w-10 h-10 text-white/30" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+                </svg>
             </div>
         @endif
-        
-        <!-- Date Badge -->
         @if($post->published_at)
-            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-gray-800 text-xs font-semibold px-2.5 py-1 rounded-md shadow-sm">
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-white/95 text-stone-800 border border-stone-200 shadow-xs">
                 {{ $post->published_at->translatedFormat('d M Y') }}
             </span>
         @endif
     </div>
 
-    <!-- Body -->
-    <div class="p-6 flex-1 flex flex-col justify-between">
-        <div>
-            <h3 class="font-heading font-bold text-lg text-gray-900 group-hover:text-primary-700 transition leading-snug mb-2.5 line-clamp-2">
-                <a href="{{ url('/berita/' . $post->slug) }}">
-                    {{ $post->title }}
-                </a>
-            </h3>
+    {{-- Body --}}
+    <div class="p-6 flex-1 flex flex-col">
+        <h3 class="font-heading font-bold text-base text-stone-900 group-hover:text-primary-800 transition-colors leading-snug mb-2 line-clamp-2">
+            <a href="{{ url('/berita/' . $post->slug) }}">{{ $post->title }}</a>
+        </h3>
 
-            @if($post->excerpt)
-                <p class="text-gray-600 text-sm leading-relaxed line-clamp-3 mb-4">
-                    {{ $post->excerpt }}
-                </p>
-            @endif
-        </div>
+        @if($post->excerpt)
+            <p class="text-sm text-stone-600 leading-relaxed line-clamp-2 mb-5 flex-1">{{ $post->excerpt }}</p>
+        @endif
 
-        <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
-            <span class="inline-flex items-center">
-                <svg class="w-3.5 h-3.5 mr-1 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
-                {{ $post->user?->name ?? 'Admin Pondok' }}
+        <div class="flex items-center justify-between pt-4 border-t border-stone-100 text-xs text-stone-400">
+            <span class="flex items-center gap-1.5 text-stone-500 font-medium">
+                <svg class="w-3.5 h-3.5 text-stone-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                </svg>
+                {{ $post->user?->name ?? 'Sekretariat Ma\'had' }}
             </span>
-            <a href="{{ url('/berita/' . $post->slug) }}" class="text-primary-600 font-semibold hover:text-primary-800 flex items-center">
-                <span>Baca</span>
-                <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            <a href="{{ url('/berita/' . $post->slug) }}"
+               class="font-semibold text-primary-800 hover:text-primary-950 flex items-center gap-1 transition-colors">
+                Baca Selengkapnya
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
             </a>
         </div>
     </div>

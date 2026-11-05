@@ -28,3 +28,4 @@ class AdminPanelTest extends TestCase
         $response->assertStatus(200);
     }
 }
+
