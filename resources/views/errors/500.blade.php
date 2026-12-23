@@ -1,31 +1,27 @@
 @extends('layouts.app')
 
-@section('title', 'Kesalahan Server — 500')
+@section('title', '500: Kesalahan Server')
 
 @section('content')
-    <section class="flex-1 flex items-center justify-center py-20 bg-gray-50">
+    <section class="py-16 lg:py-24 bg-[#FAF9F5]">
         <div class="max-w-lg mx-auto px-4 sm:px-6 text-center space-y-6">
-            <div class="font-heading font-extrabold text-[120px] leading-none text-primary-100 select-none">
+            <p class="font-heading font-semibold text-7xl sm:text-8xl leading-none text-primary-800/25 select-none">
                 500
-            </div>
-            <div class="-mt-6 space-y-3">
-                <h1 class="font-heading font-bold text-2xl sm:text-3xl text-gray-900">
+            </p>
+            <div class="space-y-3">
+                <h1 class="font-heading font-semibold text-2xl sm:text-3xl text-stone-900 tracking-tight">
                     Terjadi Kesalahan Server
                 </h1>
-                <p class="text-gray-500 leading-relaxed">
-                    Maaf, terjadi kesalahan pada server kami. Tim kami sedang memperbaikinya.
-                    Silakan coba lagi beberapa saat atau hubungi kami jika masalah berlanjut.
+                <p class="text-stone-700 leading-relaxed">
+                    Terjadi kendala sementara pada server kami. Silakan muat ulang beberapa saat lagi atau hubungi sekretariat jika masalah berlanjut.
                 </p>
             </div>
             <div class="flex flex-wrap justify-center gap-3 pt-2">
                 <x-button href="{{ route('home') }}" variant="primary">
-                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
-                    </svg>
                     Kembali ke Beranda
                 </x-button>
                 <x-button href="{{ route('kontak.index') }}" variant="outline">
-                    Hubungi Kami
+                    Hubungi Sekretariat
                 </x-button>
             </div>
         </div>

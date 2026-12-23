@@ -58,7 +58,7 @@ class SiteSettingSeeder extends Seeder
             ],
             [
                 'key' => 'maps_embed_url',
-                'value' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.1118671754817!2d111.0505183!3d-6.7562817!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e70d2f099999999%3A0x1234567890abcdef!2sPati%2C%20Central%20Java!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid',
+                'value' => 'https://www.google.com/maps?q=Pati,+Jawa+Tengah&output=embed',
                 'group' => 'contact',
             ],
             [
@@ -97,25 +97,25 @@ class SiteSettingSeeder extends Seeder
                 'value' => 'https://facebook.com/yqbspati',
                 'group' => 'social',
             ],
-            // Stats (untuk counter section sesuai referensi Eduker)
+            // Placeholder statistik sampai data resmi diisi melalui Admin
             [
                 'key' => 'stat_students',
-                'value' => '350+',
+                'value' => '[REAL DATA]',
                 'group' => 'stats',
             ],
             [
                 'key' => 'stat_teachers',
-                'value' => '45+',
+                'value' => '[REAL DATA]',
                 'group' => 'stats',
             ],
             [
                 'key' => 'stat_programs',
-                'value' => '12',
+                'value' => '[REAL DATA]',
                 'group' => 'stats',
             ],
             [
                 'key' => 'stat_alumni',
-                'value' => '1.200+',
+                'value' => '[REAL DATA]',
                 'group' => 'stats',
             ],
         ];

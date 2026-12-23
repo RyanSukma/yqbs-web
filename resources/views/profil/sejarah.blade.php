@@ -7,43 +7,34 @@
 
 @section('content')
 
-    {{-- Page Header --}}
-    <div class="bg-gradient-to-br from-primary-900 via-primary-800 to-primary-950 text-white py-16 lg:py-20">
+    <div class="surface-dark bg-primary-950 border-b border-primary-900 text-white py-12 lg:py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <x-breadcrumb :items="[['label' => 'Profil', 'url' => null], ['label' => 'Sejarah Pondok']]"
-                          class="text-gray-400 mb-4 [&_a]:text-gray-300 [&_a:hover]:text-white [&_svg]:text-gray-500" />
-            <h1 class="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight">
+            <x-breadcrumb :items="[['label' => 'Profil', 'url' => null], ['label' => 'Sejarah Pondok']]" class="mb-4" />
+            <h1 class="font-heading font-semibold text-3xl sm:text-4xl text-white leading-tight tracking-tight">
                 {{ $page?->title ?? "Sejarah Berdirinya Yanbu'ul Quran 1 Pati" }}
             </h1>
         </div>
     </div>
 
-    {{-- Content --}}
-    <section class="py-16 lg:py-24">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="py-12 lg:py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
             @if($page && $page->content)
-                <div class="prose prose-lg prose-primary max-w-none
-                            prose-headings:font-heading prose-headings:text-gray-900
-                            prose-p:text-gray-600 prose-p:leading-relaxed
-                            prose-blockquote:border-primary-500 prose-blockquote:text-gray-700
-                            prose-li:text-gray-600">
+                <div class="prose-content text-base max-w-none">
                     {!! $page->content !!}
                 </div>
             @else
-                {{-- Fallback placeholder --}}
-                <div class="prose prose-lg prose-primary max-w-none">
-                    <h2>Awal Mula Pendirian</h2>
-                    <p>
-                        Konten halaman sejarah sedang dalam proses penginputan oleh pengurus pondok.
-                        Silakan kunjungi kembali halaman ini atau hubungi kami melalui WhatsApp untuk informasi lebih lanjut.
+                <div class="rounded-lg border border-stone-200 bg-[#FAF9F5] p-6 space-y-3">
+                    <h2 class="font-heading font-semibold text-lg text-stone-900">Konten sejarah belum dipublikasikan</h2>
+                    <p class="text-sm text-stone-700 leading-relaxed">
+                        Halaman sejarah sedang disusun oleh pengurus pondok. Silakan hubungi sekretariat untuk informasi profil lembaga.
                     </p>
+                    <x-button href="{{ route('kontak.index') }}" variant="outline" size="sm">Hubungi Sekretariat</x-button>
                 </div>
             @endif
 
-            {{-- Navigation to other profile sections --}}
-            <div class="mt-16 pt-8 border-t border-gray-200">
-                <p class="text-sm font-semibold text-gray-500 uppercase tracking-widest mb-4">Halaman Profil Lainnya</p>
+            <div class="mt-12 pt-8 border-t border-stone-200">
+                <p class="text-sm font-semibold text-stone-700 mb-3">Halaman profil lainnya</p>
                 <div class="flex flex-wrap gap-3">
                     <x-button href="{{ route('profil.show', 'visi-misi') }}" variant="outline" size="sm">Visi &amp; Misi</x-button>
                     <x-button href="{{ route('profil.show', 'kepengurusan') }}" variant="outline" size="sm">Struktur Pengurus</x-button>

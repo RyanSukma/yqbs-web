@@ -6,20 +6,20 @@
 ])
 
 @php
-    $base = 'inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 active:scale-95';
+    $base = 'inline-flex items-center justify-center font-semibold rounded-lg transition-colors duration-150 gap-2';
 
     $sizes = [
-        'sm'  => 'px-4 py-2 text-xs gap-1.5',
-        'lg'  => 'px-6 py-3.5 text-base gap-2',
-        'md'  => 'px-5 py-2.5 text-sm gap-2',
+        'sm' => 'min-h-11 px-4 py-2 text-xs',
+        'md' => 'min-h-11 px-5 py-2.5 text-sm',
+        'lg' => 'min-h-12 px-6 py-3 text-base',
     ];
 
     $variants = [
-        'primary'   => 'bg-primary-600 text-white hover:bg-primary-700 shadow-md shadow-primary-200 focus:ring-primary-500',
-        'secondary' => 'bg-secondary-400 text-slate-900 hover:bg-secondary-500 shadow-sm focus:ring-secondary-300',
-        'outline'   => 'border-2 border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white focus:ring-primary-400',
-        'ghost'     => 'text-primary-700 hover:bg-primary-50 focus:ring-primary-300',
-        'white'     => 'bg-white text-primary-700 hover:bg-primary-50 shadow-sm focus:ring-primary-300',
+        'primary'   => 'bg-primary-700 text-white hover:bg-primary-800 active:bg-primary-900',
+        'secondary' => 'bg-secondary-400 text-primary-950 hover:bg-secondary-300 active:bg-secondary-500',
+        'outline'   => 'border border-primary-700 text-primary-700 bg-white hover:bg-primary-50 active:bg-primary-100',
+        'ghost'     => 'text-primary-800 hover:bg-primary-50 active:bg-primary-100',
+        'white'     => 'bg-white text-primary-800 border border-stone-300 hover:bg-stone-50 active:bg-stone-100',
     ];
 
     $classes = implode(' ', [$base, $sizes[$size] ?? $sizes['md'], $variants[$variant] ?? $variants['primary']]);

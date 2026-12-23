@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Haflah Khotmil Qur'an Akbar">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1A3521"/>
+      <stop offset="100%" stop-color="#0D1A11"/>
+    </linearGradient>
+    <pattern id="geo" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M40 4 L76 40 L40 76 L4 40 Z" fill="none" stroke="#D4A843" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#geo)"/>
+  <rect x="44" y="44" width="1112" height="812" rx="24" fill="none" stroke="#D4A843" stroke-opacity="0.3" stroke-width="2"/>
+  <!-- 8-point Islamic star motif -->
+  <g transform="translate(600, 355)" fill="none" stroke="#D4A843" stroke-width="4" stroke-linejoin="round">
+    <rect x="-88" y="-88" width="176" height="176" rx="10" fill="#D4A843" fill-opacity="0.1"/>
+    <rect x="-88" y="-88" width="176" height="176" rx="10" transform="rotate(45)" fill="#D4A843" fill-opacity="0.1"/>
+    <circle cx="0" cy="0" r="56" fill="#D4A843" fill-opacity="0.15"/>
+    <path d="M0 -34 L10 -10 L34 0 L10 10 L0 34 L-10 10 L-34 0 L-10 -10 Z" fill="#E9CC70" fill-opacity="0.85" stroke="none"/>
+  </g>
+  <g text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif">
+    <text x="600" y="590" font-size="22" font-weight="600" letter-spacing="4" fill="#E9CC70">KEGIATAN SANTRI</text>
+    <text x="600" y="646" font-size="44" font-weight="700" fill="#FFFFFF">Haflah Khotmil Qur'an Akbar</text>
+    <text x="600" y="694" font-size="22" fill="#DBF0E3" opacity="0.8">Placeholder Foto • Unggah via Admin Galeri</text>
+  </g>
+</svg>

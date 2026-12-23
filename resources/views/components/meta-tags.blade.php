@@ -6,10 +6,24 @@
 ])
 
 @php
-    $finalTitle = $title ? "{$title} — " . ($settings['school_name'] ?? "Yanbu'ul Quran 1 Pati") : ($settings['school_name'] ?? "Yanbu'ul Quran 1 Pati");
+    $finalTitle = $title ? "{$title} | " . ($settings['school_name'] ?? "Yanbu'ul Quran 1 Pati") : ($settings['school_name'] ?? "Yanbu'ul Quran 1 Pati");
     $finalDescription = $description ?? ($settings['hero_subtitle'] ?? "Pondok Pesantren Tahfidz Al-Qur'an Yanbu'ul Quran 1 Pati Jawa Tengah");
     $finalUrl = $url ?? url()->current();
-    $finalImage = $image ?? ($settings['hero_image'] ?? asset('images/og-default.jpg'));
+
+    $heroImageSetting = $settings['hero_image'] ?? null;
+    $heroImage = null;
+    if (filled($heroImageSetting)) {
+        $heroPath = ltrim($heroImageSetting, '/');
+        if (\Illuminate\Support\Str::startsWith($heroImageSetting, ['http://', 'https://'])) {
+            $heroImage = $heroImageSetting;
+        } elseif (\Illuminate\Support\Str::startsWith($heroPath, 'images/')) {
+            $heroImage = asset($heroPath);
+        } else {
+            $heroImage = asset('storage/' . $heroPath);
+        }
+    }
+
+    $finalImage = $image ?: ($heroImage ?? asset('images/og-default.jpg'));
 @endphp
 
 @section('title', $finalTitle)

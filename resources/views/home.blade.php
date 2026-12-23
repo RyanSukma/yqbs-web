@@ -7,192 +7,262 @@
 
 @section('content')
 
-{{-- ============================================================
-     1. HERO — Editorial Split: Teduh, Berwibawa & Bersih
-     ============================================================ --}}
-<section class="relative bg-[#FAF9F5] border-b border-stone-200/70 py-16 lg:py-24 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+@php
+    $resolveSettingImage = function (?string $value, string $fallback): string {
+        if (! filled($value)) {
+            return asset($fallback);
+        }
 
-            {{-- Kolom Kiri: Teks & Identitas Ma'had --}}
+        if (\Illuminate\Support\Str::startsWith($value, ['http://', 'https://'])) {
+            return $value;
+        }
+
+        $normalized = ltrim($value, '/');
+        if (\Illuminate\Support\Str::startsWith($normalized, 'images/')) {
+            return asset($normalized);
+        }
+
+        return asset('storage/' . $normalized);
+    };
+
+    $heroImageUrl = $resolveSettingImage($settings['hero_image'] ?? null, 'images/masjid-alwaq.jpg');
+    $sambutanImageUrl = $resolveSettingImage($settings['sambutan_image'] ?? null, 'images/placeholders/sambutan.svg');
+
+    $waNumber = $settings['whatsapp_number'] ?? '6281234567890';
+    $waHref = 'https://wa.me/' . $waNumber . '?text=' . urlencode($settings['whatsapp_default_message'] ?? "Assalamu'alaikum, saya ingin berkonsultasi mengenai pendaftaran santri baru.");
+
+    $stats = [
+        ['value' => filled($settings['stat_students'] ?? null) ? $settings['stat_students'] : '[REAL DATA]', 'label' => 'Santri aktif mukim'],
+        ['value' => filled($settings['stat_teachers'] ?? null) ? $settings['stat_teachers'] : '[REAL DATA]', 'label' => 'Dewan asatidz & murobbi'],
+        ['value' => filled($settings['stat_programs'] ?? null) ? $settings['stat_programs'] : '[REAL DATA]', 'label' => 'Program pembinaan & kitab'],
+        ['value' => filled($settings['stat_alumni'] ?? null) ? $settings['stat_alumni'] : '[REAL DATA]', 'label' => 'Alumni terdata'],
+    ];
+    $hasPlaceholderStats = collect($stats)->contains(fn ($item) => $item['value'] === '[REAL DATA]');
+@endphp
+
+<section class="relative bg-[#FAF9F5] border-b border-stone-200 py-12 lg:py-20 overflow-hidden">
+    <svg aria-hidden="true"
+         viewBox="0 0 1200 600"
+         fill="none"
+         preserveAspectRatio="xMidYMid slice"
+         class="absolute inset-0 w-full h-full pointer-events-none opacity-[0.07] text-primary-800">
+        <path d="M-80 540 C240 410 420 260 600 180 C780 100 960 60 1280 -40" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M-80 590 C260 460 450 310 640 230 C820 155 1000 110 1280 20" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M-40 640 C300 520 490 365 690 285 C860 215 1030 175 1280 90" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M80 650 C380 540 570 410 760 335 C920 270 1070 235 1280 165" stroke="currentColor" stroke-width="1.2"/>
+    </svg>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
             <div class="lg:col-span-7 space-y-6 text-left">
+                <p class="font-arabic text-2xl sm:text-3xl text-primary-800 leading-relaxed font-semibold" dir="rtl">
+                    {{ $settings['arabic_name'] ?? 'مَعْهَدُ يَنْبُوْعِ الْقُرْآنِ ١ بَاتِي' }}
+                </p>
 
-                {{-- Kaligrafi / Nama Bahasa Arab --}}
-                <div class="inline-block">
-                    <p class="font-arabic text-2xl sm:text-3xl lg:text-4xl text-primary-900 leading-relaxed font-semibold tracking-wide" dir="rtl">
-                        {{ $settings['arabic_name'] ?? 'مَعْهَدُ يَنْبُوْعِ الْقُرْآنِ ١ بَاتِي' }}
-                    </p>
-                    <span class="inline-flex items-center gap-2 mt-2 px-3 py-1 rounded-md text-xs font-semibold tracking-wider uppercase text-primary-800 bg-primary-100/70 border border-primary-200/60">
-                        Pondok Pesantren Tahfidzul Qur'an
-                    </span>
-                </div>
-
-                {{-- Judul Utama --}}
-                <h1 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-stone-900 leading-[1.18] tracking-tight">
+                <h1 class="font-heading font-semibold text-[clamp(2.15rem,4.5vw,3.75rem)] text-stone-900 leading-[1.06] tracking-[-0.02em]">
                     {{ $settings['hero_title'] ?? "Pondok Pesantren Yanbu'ul Quran 1 Pati" }}
                 </h1>
 
-                {{-- Deskripsi Visi --}}
-                <p class="text-base sm:text-lg text-stone-600 font-normal leading-relaxed max-w-xl">
-                    {{ $settings['hero_subtitle'] ?? "Mencetak generasi penghafal Al-Qur'an 30 juz yang mutqin, menguasai ilmu syar'i salaf, serta berakhlak karimah." }}
+                <p class="text-base sm:text-lg text-stone-700 leading-[1.6] max-w-xl">
+                    {{ $settings['hero_subtitle'] ?? "Lembaga pendidikan Islam berfokus pada tahfidzul Qur'an 30 juz, kajian kitab salaf, dan pendidikan formal berkarakter." }}
                 </p>
 
-                {{-- Tombol Aksi Utama --}}
-                <div class="flex flex-wrap gap-3 pt-2">
+                <div class="flex flex-wrap gap-3 pt-1">
                     <a href="{{ url('/akademik/tahfidz') }}"
-                       class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg text-sm font-semibold text-white bg-primary-700 hover:bg-primary-800 transition-colors shadow-sm">
+                       class="min-h-11 px-6 inline-flex items-center gap-2 rounded-lg text-sm font-semibold text-white bg-primary-700 hover:bg-primary-800 active:bg-primary-900 transition-colors">
                         {{ $settings['hero_cta_text'] ?? 'Lihat Program Tahfidz' }}
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                         </svg>
                     </a>
                     <a href="{{ url('/kontak') }}"
-                       class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg text-sm font-semibold text-stone-700 bg-white border border-stone-300 hover:bg-stone-50 transition-colors">
-                        Informasi &amp; Kontak
+                       class="min-h-11 px-6 inline-flex items-center rounded-lg text-sm font-semibold text-stone-800 bg-white border border-stone-300 hover:bg-stone-100 active:bg-stone-200 transition-colors">
+                        Jadwalkan Kunjungan
                     </a>
                 </div>
 
-                {{-- Tiga Pilar Pondok (Pengganti Angka Duplikat) --}}
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-stone-200/80">
-                    <div class="space-y-1">
-                        <p class="text-xs font-bold uppercase tracking-wider text-primary-800">Talaqqi Bersanad</p>
-                        <p class="text-xs text-stone-500">Mutqin 30 juz dengan bimbingan harian intensif.</p>
+                <dl class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-6 border-t border-stone-300">
+                    <div>
+                        <dt class="text-sm font-semibold text-primary-800">Talaqqi bersanad 30 juz</dt>
+                        <dd class="text-xs text-stone-600 leading-relaxed mt-1">Setoran sabaq harian dan muraja'ah terstruktur hingga mutqin.</dd>
                     </div>
-                    <div class="space-y-1 sm:border-l sm:border-stone-200/80 sm:pl-4">
-                        <p class="text-xs font-bold uppercase tracking-wider text-primary-800">Kitab Kuning</p>
-                        <p class="text-xs text-stone-500">Kajian keilmuan syar'i bermadzhab Ahlussunnah.</p>
+                    <div class="sm:border-l sm:border-stone-300 sm:pl-5">
+                        <dt class="text-sm font-semibold text-primary-800">Turats kitab salaf</dt>
+                        <dd class="text-xs text-stone-600 leading-relaxed mt-1">Kajian fiqih, nahwu, sharaf, tauhid, dan akhlaq Ahlussunnah.</dd>
                     </div>
-                    <div class="space-y-1 sm:border-l sm:border-stone-200/80 sm:pl-4">
-                        <p class="text-xs font-bold uppercase tracking-wider text-primary-800">Formal Kemenag</p>
-                        <p class="text-xs text-stone-500">Kurikulum terpadu berijazah resmi nasional.</p>
+                    <div class="sm:border-l sm:border-stone-300 sm:pl-5">
+                        <dt class="text-sm font-semibold text-primary-800">Madrasah formal Kemenag</dt>
+                        <dd class="text-xs text-stone-600 leading-relaxed mt-1">Kurikulum terpadu berijazah resmi untuk jenjang lanjutan.</dd>
                     </div>
-                </div>
-
+                </dl>
             </div>
 
-            {{-- Kolom Kanan: Foto Lingkungan Pesantren yang Tajam & Proporsional --}}
             <div class="lg:col-span-5">
-                <div class="relative rounded-2xl overflow-hidden border border-stone-200/90 shadow-md bg-stone-100 aspect-[4/3] lg:aspect-[4/5]">
-                    <img src="{{ asset('images/masjid-alwaq.jpg') }}"
-                         alt="Masjid dan Kompleks Yanbu'ul Quran 1 Pati"
+                <figure class="relative rounded-lg overflow-hidden border border-stone-300 bg-primary-950 aspect-[4/3] lg:aspect-[4/5]" x-data="{ imgError: false }">
+                    <img x-show="!imgError"
+                         x-on:error="imgError = true"
+                         src="{{ $heroImageUrl }}"
+                         alt="Masjid dan Kompleks Pondok Pesantren Yanbu'ul Quran 1 Pati"
+                         width="1920"
+                         height="1079"
+                         fetchpriority="high"
+                         decoding="async"
                          class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/60 via-transparent to-transparent pointer-events-none"></div>
-                    <div class="absolute bottom-4 left-4 right-4 text-white">
-                        <p class="text-xs uppercase tracking-wider font-semibold text-stone-200">Kompleks Ma'had</p>
-                        <p class="text-sm font-medium text-white">Lingkungan Asri &amp; Khidmat untuk Menghafal Al-Qur'an</p>
+                    <div x-cloak x-show="imgError" class="w-full h-full flex items-center justify-center p-6 text-center bg-primary-900">
+                        <span class="text-sm text-stone-200">Foto kompleks masjid tidak dapat dimuat.</span>
                     </div>
-                </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-primary-950/90 via-primary-950/35 to-transparent pointer-events-none"></div>
+                    <figcaption class="absolute bottom-0 left-0 right-0 p-5 text-white">
+                        <span class="block text-xs font-semibold text-secondary-300">Kompleks Ma'had</span>
+                        <span class="block text-sm font-medium text-white mt-0.5">Lingkungan asri untuk menghafal Al-Qur'an dan mengkaji ilmu</span>
+                    </figcaption>
+                </figure>
             </div>
 
         </div>
     </div>
 </section>
 
-{{-- ============================================================
-     2. FEATURE CARDS — 3 Pilar Pendidikan Ma'had
-     ============================================================ --}}
-<section class="py-16 lg:py-20 bg-white">
+<section class="py-12 lg:py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            @php
-                $features = [
-                    ['icon' => 'book',    'title' => "Tahfidzul Qur'an 30 Juz",   'desc' => "Bimbingan talaqqi bersanad dengan metode sabaq harian & muraja'ah terstruktur hingga mutqin.",  'href' => '/akademik/tahfidz'],
-                    ['icon' => 'scroll',  'title' => 'Kajian Kitab Salaf',         'desc' => "Pendalaman ilmu syar'i: fiqih, nahwu, sharaf, tafsir, dan tauhid ala manhaj Ahlussunnah.",      'href' => '/akademik/kurikulum'],
-                    ['icon' => 'shield',  'title' => 'Adab & Akhlak Santri',       'desc' => 'Pendidikan asrama 24 jam membentuk santri yang tawadhu, mandiri, dan berjiwa khidmah.',         'href' => '/profil/visi-misi'],
-                ];
-            @endphp
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div class="space-y-1.5">
+                <span class="block text-sm font-semibold text-primary-700">Kurikulum &amp; Pendidikan</span>
+                <h2 class="font-heading font-semibold text-2xl sm:text-3xl lg:text-4xl text-stone-900 tracking-tight">
+                    Program Pendidikan Pesantren
+                </h2>
+            </div>
+            <a href="{{ url('/akademik/tahfidz') }}"
+               class="min-h-11 inline-flex items-center text-sm font-semibold text-primary-700 hover:text-primary-900 underline underline-offset-4 shrink-0">
+                Semua program akademik
+            </a>
+        </div>
 
-            @foreach($features as $f)
-            <div class="group bg-[#FAF9F5] rounded-xl border border-stone-200/90 p-8 hover:border-primary-600/50 hover:bg-white transition-all shadow-none">
-                <div class="w-11 h-11 rounded-lg mb-5 flex items-center justify-center bg-primary-100/80 text-primary-900 border border-primary-200/60">
-                    @if($f['icon'] === 'book')
-                    <svg class="w-5 h-5 text-primary-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-                    @elseif($f['icon'] === 'scroll')
-                    <svg class="w-5 h-5 text-primary-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                    @else
-                    <svg class="w-5 h-5 text-primary-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                    @endif
+        @if($featuredPrograms->isNotEmpty())
+            @php
+                $flagshipProgram = $featuredPrograms->first();
+                $supportingPrograms = $featuredPrograms->slice(1);
+            @endphp
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <article class="surface-dark lg:col-span-7 bg-primary-900 text-white rounded-lg border border-primary-800 p-6 sm:p-8 flex flex-col justify-between gap-8">
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-primary-800 text-secondary-300 border border-primary-700">
+                                Program utama: {{ ucfirst($flagshipProgram->type) }}
+                            </span>
+                        </div>
+                        <h3 class="font-heading font-semibold text-2xl sm:text-3xl text-white leading-tight tracking-tight">
+                            {{ $flagshipProgram->title }}
+                        </h3>
+                        <p class="text-base text-stone-200 leading-[1.6] max-w-xl">
+                            {{ $flagshipProgram->summary }}
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-primary-800 flex flex-wrap items-center justify-between gap-4">
+                        <span class="text-xs text-stone-300">Pembinaan harian bersama dewan asatidz tahfidz.</span>
+                        <a href="{{ url('/akademik/' . $flagshipProgram->type) }}"
+                           class="min-h-11 px-5 inline-flex items-center rounded-lg text-sm font-semibold bg-white text-primary-900 hover:bg-stone-100 transition-colors">
+                            Lihat silabus {{ ucfirst($flagshipProgram->type) }}
+                        </a>
+                    </div>
+                </article>
+
+                @if($supportingPrograms->isNotEmpty())
+                    <div class="lg:col-span-5 rounded-lg border border-stone-200 bg-[#FAF9F5] divide-y divide-stone-200 flex flex-col">
+                        @foreach($supportingPrograms as $program)
+                            <article class="p-6 flex-1 flex flex-col justify-between gap-4">
+                                <div class="space-y-2">
+                                    <span class="inline-block px-2 py-0.5 rounded-md text-xs font-semibold bg-white text-primary-800 border border-stone-300">
+                                        {{ ucfirst($program->type) }}
+                                    </span>
+                                    <h3 class="font-heading font-semibold text-lg text-stone-900 leading-snug">
+                                        {{ $program->title }}
+                                    </h3>
+                                    <p class="text-sm text-stone-700 leading-relaxed">
+                                        {{ $program->summary }}
+                                    </p>
+                                </div>
+                                <a href="{{ url('/akademik/' . $program->type) }}"
+                                   class="min-h-10 inline-flex items-center text-sm font-semibold text-primary-700 hover:text-primary-900 underline underline-offset-4 self-start">
+                                    Lihat kurikulum {{ ucfirst($program->type) }}<span class="sr-only">: {{ $program->title }}</span>
+                                </a>
+                            </article>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+        @else
+            <div class="rounded-lg border border-stone-200 bg-[#FAF9F5] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <p class="font-heading font-semibold text-base text-stone-900">Data program pendidikan belum dipublikasikan.</p>
+                    <p class="text-sm text-stone-700">Pengurus pondok dapat menambahkannya melalui Admin, atau hubungi sekretariat untuk rincian kurikulum terbaru.</p>
                 </div>
-                <h3 class="font-heading font-bold text-lg text-stone-900 mb-2 group-hover:text-primary-800 transition-colors">{{ $f['title'] }}</h3>
-                <p class="text-sm text-stone-600 leading-relaxed mb-6">{{ $f['desc'] }}</p>
-                <a href="{{ url($f['href']) }}" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary-800 hover:text-primary-900 transition-colors">
-                    Pelajari Program
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                <a href="{{ url('/kontak') }}"
+                   class="min-h-11 px-5 shrink-0 inline-flex items-center rounded-lg text-sm font-semibold border border-primary-700 text-primary-700 bg-white hover:bg-primary-50 transition-colors">
+                    Hubungi Sekretariat
                 </a>
             </div>
-            @endforeach
-        </div>
+        @endif
     </div>
 </section>
 
-{{-- ============================================================
-     3. ABOUT / SAMBUTAN — Dignified & Authentic Pesantren
-     ============================================================ --}}
-<section class="py-20 lg:py-28 bg-[#FAF8F5] border-t border-b border-stone-200/60">
+<section class="py-12 lg:py-20 bg-[#FAF9F5] border-y border-stone-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
-            {{-- Sisi Kiri: Foto Khidmah / Masyayikh (Tanpa Floating Stars & Blobs) --}}
-            <div class="lg:col-span-5">
-                <div class="relative rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white aspect-[4/5] max-w-md mx-auto lg:max-w-none">
-                    <img src="https://images.unsplash.com/photo-1585036156171-384164a8c675?w=800&auto=format&fit=crop&q=80"
-                         alt="Khidmah Al-Qur'an Yanbu'ul Quran" loading="lazy" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/75 via-stone-900/20 to-transparent pointer-events-none"></div>
-                    <div class="absolute bottom-5 left-5 right-5 text-white">
-                        <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-semibold tracking-wider uppercase bg-primary-700/90 text-white mb-1.5">
-                            Khidmah &amp; Sanad
-                        </span>
-                        <p class="font-heading font-bold text-base text-white">Bimbingan Masyayikh &amp; Dewan Asatidz</p>
-                        <p class="text-xs text-stone-200 mt-0.5">Menjaga kemurnian bacaan, adab santri, dan sanad Al-Qur'an.</p>
+            <div class="lg:col-span-4">
+                <figure class="relative rounded-lg overflow-hidden border border-stone-300 bg-primary-900 aspect-[4/5] max-w-sm mx-auto lg:max-w-none" x-data="{ imgError: false }">
+                    <img x-show="!imgError"
+                         x-on:error="imgError = true"
+                         src="{{ $sambutanImageUrl }}"
+                         alt="Ilustrasi mushaf untuk Sambutan Pengasuh Yanbu'ul Quran 1 Pati"
+                         width="800"
+                         height="1000"
+                         loading="lazy"
+                         decoding="async"
+                         class="w-full h-full object-cover">
+                    <div x-cloak x-show="imgError" class="w-full h-full flex items-center justify-center p-6 text-center bg-primary-900">
+                        <span class="text-sm text-stone-200">Foto sambutan pengasuh belum tersedia.</span>
                     </div>
-                </div>
+                </figure>
             </div>
 
-            {{-- Sisi Kanan: Isi Sambutan --}}
-            <div class="lg:col-span-7 space-y-6">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-primary-800">Sambutan Pengasuh</span>
-                    <h2 class="font-heading font-bold text-3xl sm:text-4xl text-stone-900 leading-tight mt-1">
+            <div class="lg:col-span-8 space-y-6">
+                <div class="space-y-1.5">
+                    <span class="block text-sm font-semibold text-primary-700">Sambutan Pengasuh</span>
+                    <h2 class="font-heading font-semibold text-2xl sm:text-3xl lg:text-4xl text-stone-900 leading-tight tracking-tight">
                         Mendidik Generasi Hafizh yang Mengamalkan Ilmu &amp; Menjaga Adab
                     </h2>
                 </div>
 
                 @if($sambutan?->content)
-                <div class="text-stone-600 text-base leading-relaxed space-y-3">
-                    {!! $sambutan->content !!}
-                </div>
+                    <div class="prose-content text-base max-w-none">
+                        {!! $sambutan->content !!}
+                    </div>
                 @else
-                <p class="text-stone-600 text-base leading-relaxed">
-                    Alhamdulillah, Pondok Pesantren Yanbu'ul Quran 1 Pati hadir sebagai wujud khidmah dalam membina generasi penghafal Al-Qur'an yang mutqin, menguasai ilmu syar'i salaf, dan memiliki kepribadian tawadhu serta beradab mulia.
-                </p>
+                    <p class="text-stone-700 text-base leading-[1.65]">
+                        Pondok Pesantren Yanbu'ul Quran 1 Pati membina generasi penghafal Al-Qur'an yang mutqin, menguasai ilmu syar'i salaf, serta memiliki adab tawadhu dalam kehidupan bermasyarakat.
+                    </p>
                 @endif
 
-                {{-- Checklist Nilai Utama --}}
-                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <div class="grid grid-cols-1 sm:grid-cols-2 border border-stone-300 rounded-lg overflow-hidden bg-white divide-y sm:divide-y-0">
                     @foreach([
-                        "Bimbingan Talaqqi Bersanad",
-                        "Kajian Kitab Kuning Salaf",
-                        "Asrama Asri & Beradab",
-                        "Ijazah Resmi Kemenag RI"
-                    ] as $item)
-                    <li class="flex items-center gap-2.5 text-sm font-medium text-stone-800">
-                        <span class="w-5 h-5 rounded-full bg-primary-100 text-primary-800 flex items-center justify-center shrink-0">
-                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                            </svg>
-                        </span>
-                        {{ $item }}
-                    </li>
+                        'Bimbingan talaqqi bersanad',
+                        'Kajian kitab kuning salaf',
+                        'Lingkungan asrama asri & beradab',
+                        'Ijazah resmi Kemenag RI',
+                    ] as $idx => $item)
+                        <div class="px-4 py-3.5 text-sm font-medium text-stone-800 {{ $idx >= 2 ? 'sm:border-t sm:border-stone-200' : '' }} {{ $idx % 2 === 1 ? 'sm:border-l sm:border-stone-200' : '' }}">
+                            {{ $item }}
+                        </div>
                     @endforeach
-                </ul>
+                </div>
 
-                <div class="pt-2">
+                <div class="pt-1">
                     <a href="{{ url('/profil/sejarah') }}"
-                       class="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold text-primary-800 bg-white border border-stone-300 hover:bg-stone-50 transition-colors shadow-sm">
-                        Baca Selengkapnya Profil &amp; Sejarah
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                        </svg>
+                       class="min-h-11 px-5 inline-flex items-center rounded-lg text-sm font-semibold text-primary-800 bg-white border border-stone-300 hover:bg-stone-100 transition-colors">
+                        Baca sejarah pendirian pondok
                     </a>
                 </div>
             </div>
@@ -200,120 +270,92 @@
     </div>
 </section>
 
-{{-- ============================================================
-     4. STATS — Authentic Metric Ribbon: Khidmah dalam Angka
-     ============================================================ --}}
-<section class="py-14 bg-primary-900 border-y border-primary-950 text-white">
+<section class="surface-dark bg-primary-950 text-white py-12 lg:py-20 border-b border-primary-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-10">
-            <span class="text-xs font-bold uppercase tracking-widest text-secondary-400">Khidmah &amp; Amanah Umat</span>
-            <h2 class="font-heading font-bold text-2xl sm:text-3xl text-white mt-1">
-                Pondok Pesantren Yanbu'ul Quran 1 dalam Angka
+
+        <div class="mb-8 space-y-1.5">
+            <span class="block text-sm font-semibold text-secondary-300">Khidmah &amp; Data Lembaga</span>
+            <h2 class="font-heading font-semibold text-2xl sm:text-3xl text-white tracking-tight">
+                Yanbu'ul Quran 1 Pati dalam Angka
             </h2>
         </div>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-primary-800/80 text-center">
-            @php
-                $stats = [
-                    ['value' => $settings['stat_students'] ?? '350+', 'label' => 'Santri Aktif Mukim'],
-                    ['value' => $settings['stat_teachers'] ?? '45+',  'label' => 'Dewan Asatidz & Murobbi'],
-                    ['value' => $settings['stat_programs'] ?? '12',   'label' => 'Program Pembinaan & Kitab'],
-                    ['value' => $settings['stat_alumni']   ?? '1.200+','label' => 'Alumni di Seluruh Nusantara'],
-                ];
-            @endphp
-            @foreach($stats as $s)
-            <div class="pt-4 sm:pt-0 sm:px-4">
-                <p class="font-heading font-extrabold text-3xl sm:text-4xl text-secondary-300">{{ $s['value'] }}</p>
-                <p class="text-xs uppercase tracking-wider text-stone-300 mt-1.5 font-medium">{{ $s['label'] }}</p>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
 
-{{-- ============================================================
-     5. PROGRAM UNGGULAN
-     ============================================================ --}}
-<section class="py-20 lg:py-24 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12 space-y-2">
-            <span class="text-xs font-bold uppercase tracking-widest text-primary-800">Kurikulum &amp; Pendidikan</span>
-            <h2 class="font-heading font-bold text-3xl sm:text-4xl text-stone-900">Program Unggulan Pesantren</h2>
-            <p class="text-stone-600 text-base max-w-xl mx-auto">Fondasi pembinaan santri dalam menghafal Al-Qur'an, mendalami kitab salaf, dan adab kepesantrenan.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            @forelse($featuredPrograms as $program)
-                <x-program-card :program="$program" />
-            @empty
-                <p class="text-center text-stone-400 col-span-3 py-12">Belum ada program unggulan.</p>
-            @endforelse
-        </div>
-
-        <div class="text-center mt-10">
-            <a href="{{ url('/akademik/tahfidz') }}"
-               class="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold text-primary-900 bg-white border border-stone-300 hover:bg-stone-50 transition-colors shadow-sm">
-                Lihat Semua Program Akademik
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-            </a>
-        </div>
-    </div>
-</section>
-
-{{-- ============================================================
-     6. BERITA TERBARU
-     ============================================================ --}}
-<section class="py-20 lg:py-24 bg-[#FAF9F5] border-t border-stone-200/60">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
-            <div class="space-y-1">
-                <span class="text-xs font-bold uppercase tracking-widest text-primary-800">Warta Ma'had</span>
-                <h2 class="font-heading font-bold text-3xl sm:text-4xl text-stone-900">Kabar &amp; Pengumuman</h2>
-            </div>
-            <a href="{{ url('/berita') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-800 hover:text-primary-900 shrink-0">
-                Lihat Semua Berita
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-            </a>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            @forelse($latestPosts as $post)
-                <x-post-card :post="$post" />
-            @empty
-                <p class="text-center text-stone-400 col-span-3 py-12">Belum ada berita terbaru.</p>
-            @endforelse
-        </div>
-    </div>
-</section>
-
-{{-- ============================================================
-     7. CTA BANNER — Undangan Pendaftaran Santri Baru (PSB)
-     ============================================================ --}}
-<section class="py-16 lg:py-20 bg-stone-50 border-t border-stone-200/70">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="relative overflow-hidden rounded-2xl bg-primary-900 border border-primary-800 px-8 py-14 lg:px-14 text-center shadow-sm">
-            <div class="relative z-10 max-w-2xl mx-auto space-y-5">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold uppercase tracking-wider bg-primary-800 text-secondary-300 border border-primary-700">
-                    Penerimaan Santri Baru (PSB)
-                </span>
-                <h2 class="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-white leading-tight">
-                    Daftarkan Putra-Putri Anda Bersama Yanbu'ul Quran
-                </h2>
-                <p class="text-stone-300 text-sm sm:text-base leading-relaxed">
-                    Konsultasikan informasi pendaftaran, kuota mukim asrama tahfidz, dan tes penjajakan santri langsung kepada sekretariat ma'had kami.
-                </p>
-                <div class="flex flex-wrap justify-center gap-3 pt-3">
-                    <a href="https://wa.me/{{ $settings['whatsapp_number'] ?? '6281234567890' }}?text={{ urlencode($settings['whatsapp_default_message'] ?? "Assalamu'alaikum") }}"
-                       target="_blank" rel="noopener"
-                       class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg text-sm font-semibold text-primary-950 bg-secondary-400 hover:bg-secondary-300 shadow-sm transition-colors">
-                        <svg class="w-4 h-4 text-primary-950" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
-                        Hubungi Pengurus via WhatsApp
-                    </a>
-                    <a href="{{ url('/kontak') }}"
-                       class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg text-sm font-semibold text-white border border-primary-700 hover:bg-primary-800 transition-colors">
-                        Lihat Lokasi &amp; Kontak Resmi
-                    </a>
+        <dl class="grid grid-cols-2 lg:grid-cols-4 border border-primary-800 rounded-lg overflow-hidden bg-primary-900/60 divide-y lg:divide-y-0 lg:divide-x divide-primary-800">
+            @foreach($stats as $idx => $s)
+                <div class="p-6 {{ $idx % 2 === 1 ? 'border-l border-primary-800 lg:border-l-0' : '' }}">
+                    <dd class="font-heading font-semibold text-2xl sm:text-3xl text-secondary-300 tracking-tight">
+                        {{ $s['value'] }}
+                    </dd>
+                    <dt class="text-xs sm:text-sm text-stone-200 mt-1.5">
+                        {{ $s['label'] }}
+                    </dt>
                 </div>
+            @endforeach
+        </dl>
+
+        @if($hasPlaceholderStats)
+            <p class="mt-3 text-xs text-stone-300">
+                Catatan data: nilai bertanda <span class="text-secondary-300 font-semibold">[REAL DATA]</span> adalah placeholder sampai angka resmi pondok diperbarui melalui Admin (Pengaturan Situs).
+            </p>
+        @endif
+
+        <div class="mt-12 pt-12 border-t border-primary-800 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-3">
+                <h2 class="font-heading font-semibold text-2xl sm:text-3xl text-white leading-tight tracking-tight">
+                    Penerimaan Santri Baru (PSB) Yanbu'ul Quran 1 Pati
+                </h2>
+                <p class="text-stone-300 text-sm sm:text-base leading-[1.6] max-w-2xl">
+                    Konsultasikan persyaratan berkas, ketersediaan kamar asrama tahfidz, dan jadwal tes baca Al-Qur'an langsung kepada sekretariat ma'had.
+                </p>
+            </div>
+            <div class="lg:col-span-5 flex flex-wrap lg:justify-end gap-3">
+                <a href="{{ $waHref }}"
+                   target="_blank" rel="noopener"
+                   class="min-h-11 px-6 inline-flex items-center justify-center rounded-lg text-sm font-semibold text-primary-950 bg-secondary-400 hover:bg-secondary-300 active:bg-secondary-500 transition-colors">
+                    Daftar &amp; Konsultasi PSB
+                </a>
+                <a href="{{ url('/kontak') }}"
+                   class="min-h-11 px-5 inline-flex items-center justify-center rounded-lg text-sm font-semibold text-stone-100 border border-primary-700 hover:bg-primary-900 transition-colors">
+                    Alamat &amp; Peta Lokasi
+                </a>
             </div>
         </div>
+    </div>
+</section>
+
+<section class="py-12 lg:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+            <div class="space-y-1.5">
+                <span class="block text-sm font-semibold text-primary-700">Warta Ma'had</span>
+                <h2 class="font-heading font-semibold text-2xl sm:text-3xl lg:text-4xl text-stone-900 tracking-tight">
+                    Kabar &amp; Pengumuman Terbaru
+                </h2>
+            </div>
+            <a href="{{ url('/berita') }}"
+               class="min-h-11 inline-flex items-center text-sm font-semibold text-primary-700 hover:text-primary-900 underline underline-offset-4 shrink-0">
+                Arsip semua berita
+            </a>
+        </div>
+
+        @if($latestPosts->isNotEmpty())
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                @foreach($latestPosts as $post)
+                    <x-post-card :post="$post" />
+                @endforeach
+            </div>
+        @else
+            <div class="rounded-lg border border-stone-200 bg-[#FAF9F5] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <p class="font-heading font-semibold text-base text-stone-900">Belum ada berita atau pengumuman yang tayang.</p>
+                    <p class="text-sm text-stone-700">Kabar kegiatan terbaru akan muncul di sini setelah dipublikasikan oleh editor pondok.</p>
+                </div>
+                <a href="{{ url('/kontak') }}"
+                   class="min-h-11 px-5 shrink-0 inline-flex items-center rounded-lg text-sm font-semibold border border-primary-700 text-primary-700 bg-white hover:bg-primary-50 transition-colors">
+                    Tanya Pengumuman ke Sekretariat
+                </a>
+            </div>
+        @endif
     </div>
 </section>
 

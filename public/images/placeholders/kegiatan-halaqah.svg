@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Halaqah Setoran Tahfidz">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22452B"/>
+      <stop offset="100%" stop-color="#102215"/>
+    </linearGradient>
+    <pattern id="geo" width="60" height="60" patternUnits="userSpaceOnUse">
+      <circle cx="30" cy="30" r="18" fill="none" stroke="#D4A843" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#geo)"/>
+  <rect x="44" y="44" width="1112" height="812" rx="24" fill="none" stroke="#D4A843" stroke-opacity="0.3" stroke-width="2"/>
+  <g transform="translate(600, 355)" fill="none" stroke="#D4A843" stroke-width="4" stroke-linecap="round">
+    <circle cx="0" cy="0" r="130" stroke-opacity="0.3" stroke-dasharray="10 10"/>
+    <circle cx="0" cy="-78" r="24" fill="#D4A843" fill-opacity="0.2"/>
+    <circle cx="-68" cy="-22" r="20" fill="#D4A843" fill-opacity="0.14"/>
+    <circle cx="68" cy="-22" r="20" fill="#D4A843" fill-opacity="0.14"/>
+    <circle cx="-48" cy="60" r="20" fill="#D4A843" fill-opacity="0.14"/>
+    <circle cx="48" cy="60" r="20" fill="#D4A843" fill-opacity="0.14"/>
+    <path d="M0 -8 C-24 -20 -50 -20 -68 -8 V36 C-50 24 -24 24 0 38 Z" fill="#D4A843" fill-opacity="0.18"/>
+    <path d="M0 -8 C24 -20 50 -20 68 -8 V36 C50 24 24 24 0 38 Z" fill="#D4A843" fill-opacity="0.18"/>
+  </g>
+  <g text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif">
+    <text x="600" y="590" font-size="22" font-weight="600" letter-spacing="4" fill="#E9CC70">KEGIATAN SANTRI</text>
+    <text x="600" y="646" font-size="44" font-weight="700" fill="#FFFFFF">Halaqah Setoran Tahfidz</text>
+    <text x="600" y="694" font-size="22" fill="#DBF0E3" opacity="0.8">Placeholder Foto • Unggah via Admin Galeri</text>
+  </g>
+</svg>

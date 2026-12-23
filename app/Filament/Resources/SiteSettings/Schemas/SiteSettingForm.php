@@ -26,7 +26,8 @@ class SiteSettingForm
                 TextInput::make('key')
                     ->label('Kata Kunci (Key)')
                     ->required()
-                    ->helperText('Contoh: whatsapp_number, hero_title, address, email'),
+                    ->unique(ignoreRecord: true)
+                    ->helperText('Contoh: whatsapp_number, hero_title, address, email, maps_link, maps_embed_url'),
                 Textarea::make('value')
                     ->label('Nilai Pengaturan (Value)')
                     ->rows(3)

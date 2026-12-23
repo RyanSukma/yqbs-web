@@ -20,6 +20,28 @@ class SiteSetting extends Model
     ];
 
     /**
+     * Automatically invalidate cached site settings on save or delete.
+     */
+    protected static function booted(): void
+    {
+        static::saved(function (self $setting): void {
+            $originalKey = $setting->getOriginal('key');
+
+            if ($originalKey && $originalKey !== $setting->key) {
+                Cache::forget("site_setting_{$originalKey}");
+            }
+
+            Cache::forget("site_setting_{$setting->key}");
+            Cache::forget('site_settings_all');
+        });
+
+        static::deleted(function (self $setting): void {
+            Cache::forget("site_setting_{$setting->key}");
+            Cache::forget('site_settings_all');
+        });
+    }
+
+    /**
      * Get a setting value by key with optional default.
      */
     public static function get(string $key, ?string $default = null): ?string
@@ -36,15 +58,10 @@ class SiteSetting extends Model
      */
     public static function set(string $key, ?string $value, string $group = 'general'): self
     {
-        $setting = static::updateOrCreate(
+        return static::updateOrCreate(
             ['key' => $key],
             ['value' => $value, 'group' => $group]
         );
-
-        Cache::forget("site_setting_{$key}");
-        Cache::forget('site_settings_all');
-
-        return $setting;
     }
 
     /**

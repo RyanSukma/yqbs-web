@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
 
 class Gallery extends Model
 {
@@ -52,6 +53,40 @@ class Gallery extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(GalleryCategory::class, 'gallery_category_id');
+    }
+
+    /**
+     * Resolve a stored or local gallery image path into a public URL.
+     */
+    public function getImageUrlAttribute(): string
+    {
+        return $this->resolvePublicUrl($this->image_path);
+    }
+
+    /**
+     * Resolve a stored or local gallery thumbnail path into a public URL.
+     */
+    public function getThumbnailUrlAttribute(): string
+    {
+        return $this->resolvePublicUrl($this->thumbnail_path ?: $this->image_path);
+    }
+
+    private function resolvePublicUrl(?string $path): string
+    {
+        if (empty($path)) {
+            return '';
+        }
+
+        if (Str::startsWith($path, ['http://', 'https://'])) {
+            return $path;
+        }
+
+        $normalized = ltrim($path, '/');
+        if (Str::startsWith($normalized, 'images/')) {
+            return asset($normalized);
+        }
+
+        return asset('storage/' . $normalized);
     }
 
     /**

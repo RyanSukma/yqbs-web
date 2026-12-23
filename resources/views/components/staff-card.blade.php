@@ -2,36 +2,44 @@
     'staff',
 ])
 
-<div {{ $attributes->merge(['class' => 'group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hover:border-primary-200 transition-all duration-300 text-center flex flex-col items-center']) }}>
-    <!-- Photo Avatar -->
-    <div class="relative w-28 h-28 mb-5">
-        <div class="w-full h-full rounded-2xl overflow-hidden bg-primary-100 ring-4 ring-primary-50 group-hover:ring-primary-200 transition">
+<div {{ $attributes->merge(['class' => 'bg-white rounded-lg border border-stone-200 p-6 text-left flex flex-col gap-4']) }}>
+    <div class="flex items-center gap-4">
+        <div class="w-16 h-16 rounded-lg overflow-hidden bg-primary-800 shrink-0 border border-stone-200" x-data="{ imgError: false }">
             @if($staff->photo_path)
-                <img src="{{ Str::startsWith($staff->photo_path, 'http') ? $staff->photo_path : asset('storage/' . $staff->photo_path) }}" 
-                     alt="{{ $staff->name }}" 
+                <img x-show="!imgError"
+                     x-on:error="imgError = true"
+                     src="{{ Str::startsWith($staff->photo_path, 'http') ? $staff->photo_path : asset('storage/' . $staff->photo_path) }}"
+                     alt="{{ $staff->name }}"
+                     width="160"
+                     height="160"
                      loading="lazy"
+                     decoding="async"
                      class="w-full h-full object-cover">
+                <div x-cloak x-show="imgError" class="w-full h-full flex items-center justify-center bg-primary-800 text-secondary-300 font-heading font-semibold text-lg">
+                    {{ Str::upper(Str::substr($staff->name, 0, 2)) }}
+                </div>
             @else
-                <div class="w-full h-full flex items-center justify-center bg-primary-700 text-secondary-400 font-heading font-bold text-2xl">
+                <div class="w-full h-full flex items-center justify-center bg-primary-800 text-secondary-300 font-heading font-semibold text-lg">
                     {{ Str::upper(Str::substr($staff->name, 0, 2)) }}
                 </div>
             @endif
         </div>
-        <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-secondary-400 text-gray-900 shadow-sm">
-            {{ $staff->group }}
-        </span>
+        <div class="min-w-0">
+            <span class="inline-block px-2 py-0.5 rounded-md text-xs font-semibold bg-primary-50 text-primary-800 border border-primary-200 mb-1">
+                {{ ucfirst($staff->group) }}
+            </span>
+            <h3 class="font-heading font-semibold text-base text-stone-900 leading-snug">
+                {{ $staff->name }}
+            </h3>
+        </div>
     </div>
 
-    <!-- Info -->
-    <h3 class="font-heading font-bold text-base text-gray-900 group-hover:text-primary-700 transition leading-snug mb-1">
-        {{ $staff->name }}
-    </h3>
-    <p class="text-xs font-semibold text-primary-600 mb-3">
+    <p class="text-sm font-medium text-primary-700">
         {{ $staff->position }}
     </p>
 
     @if($staff->bio)
-        <p class="text-gray-500 text-xs leading-relaxed line-clamp-3">
+        <p class="text-stone-600 text-sm leading-relaxed">
             {{ $staff->bio }}
         </p>
     @endif
